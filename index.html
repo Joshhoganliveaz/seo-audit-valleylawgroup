@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Audit — The Valley Law Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f8f6f1;
+    --accent: #c0392b;
+    --accent-soft: #e74c3c20;
+    --gold: #b8860b;
+    --gold-soft: #b8860b18;
+    --green: #27774a;
+    --green-soft: #27774a15;
+    --blue: #2c5282;
+    --blue-soft: #2c528215;
+    --muted: #6b7280;
+    --border: #d6d3cd;
+    --card: #ffffff;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.04);
+    --shadow-lg: 0 4px 12px rgba(0,0,0,0.08), 0 24px 48px rgba(0,0,0,0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* HEADER */
+  header {
+    padding: 80px 0 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -80px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 24px;
+    height: 2px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  .meta-strip {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .meta-strip strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* GRADE BADGE */
+  .grade-section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grade-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    box-shadow: var(--shadow);
+  }
+
+  .grade-circle {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #d4a017 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: white;
+    box-shadow: 0 4px 20px rgba(184, 134, 11, 0.3);
+  }
+
+  .grade-text h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .grade-text p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  /* STATS ROW */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-num {
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 48px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  section:last-of-type { border-bottom: none; }
+
+  .section-num {
+    font-family: 'Fraunces', serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
+
+  .section-intro {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 28px;
+    max-width: 620px;
+  }
+
+  /* FINDING CARDS */
+  .finding {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 28px 24px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+
+  .finding:hover { box-shadow: var(--shadow-lg); }
+
+  .finding-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+
+  .finding h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .badge {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge-high { background: #c0392b18; color: var(--accent); }
+  .badge-medium { background: var(--gold-soft); color: var(--gold); }
+  .badge-low { background: var(--green-soft); color: var(--green); }
+  .badge-good { background: var(--green-soft); color: var(--green); }
+
+  .finding p {
+    font-size: 14px;
+    color: #4a4a5a;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .finding p:last-child { margin-bottom: 0; }
+
+  .fix-box {
+    background: var(--blue-soft);
+    border-left: 3px solid var(--blue);
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--blue);
+    line-height: 1.6;
+  }
+
+  .fix-box strong {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  /* PRIORITY TABLE */
+  .priority-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+    font-size: 14px;
+  }
+
+  .priority-table thead th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .priority-table tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .priority-table tbody tr:last-child td { border-bottom: none; }
+
+  .priority-table .row-num {
+    font-family: 'Fraunces', serif;
+    font-weight: 700;
+    color: var(--accent);
+    width: 36px;
+  }
+
+  .effort-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* TABLE WRAPPER */
+  .table-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    margin-bottom: 24px;
+  }
+
+  .table-group-header {
+    padding: 16px 20px;
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .table-group-header .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .dot-red { background: var(--accent); }
+  .dot-gold { background: var(--gold); }
+  .dot-green { background: var(--green); }
+  .dot-blue { background: var(--blue); }
+
+  /* FOOTER */
+  footer {
+    padding: 48px 0 64px;
+    text-align: center;
+  }
+
+  .footer-brand {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .footer-contact {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .footer-contact a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .footer-note {
+    margin-top: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    opacity: 0.6;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: linear-gradient(135deg, var(--ink) 0%, #2d2d4a 100%);
+    color: white;
+    border-radius: 12px;
+    padding: 36px 40px;
+    margin: 32px 0;
+  }
+
+  .callout h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .callout p {
+    font-size: 14px;
+    line-height: 1.7;
+    opacity: 0.85;
+  }
+
+  .callout .highlight-list {
+    list-style: none;
+    margin-top: 16px;
+    display: grid;
+    gap: 8px;
+  }
+
+  .callout .highlight-list li {
+    font-size: 14px;
+    padding-left: 24px;
+    position: relative;
+    opacity: 0.9;
+  }
+
+  .callout .highlight-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .container { padding: 0 20px; }
+    header { padding: 48px 0 40px; }
+    .grade-card { flex-direction: column; text-align: center; gap: 20px; padding: 28px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    .meta-strip { flex-direction: column; gap: 8px; }
+    .finding-header { flex-direction: column; gap: 8px; }
+    .callout { padding: 28px 24px; }
+    section { padding: 36px 0; }
+  }
+
+  /* PRINT */
+  @media print {
+    body { font-size: 12px; }
+    .container { max-width: 100%; padding: 0 16px; }
+    header { padding: 32px 0 24px; }
+    header::before { display: none; }
+    section { padding: 24px 0; }
+    .finding { break-inside: avoid; box-shadow: none; border: 1px solid #ccc; }
+    .table-group { break-inside: avoid; box-shadow: none; }
+    .grade-circle { box-shadow: none; }
+    .stat-card, .finding { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="eyebrow">SEO Site Audit</div>
+    <h1>thevalleylawgroup.com</h1>
+    <p class="subtitle">A comprehensive audit of your website's search engine optimization health, with prioritized recommendations to improve organic visibility and lead generation.</p>
+    <div class="meta-strip">
+      <div><strong>Prepared</strong> March 27, 2026</div>
+      <div><strong>Prepared by</strong> Josh Hogan, Live AZ Co</div>
+      <div><strong>Scope</strong> Full-site technical + on-page</div>
+    </div>
+  </div>
+</header>
+
+<!-- OVERALL GRADE -->
+<div class="grade-section">
+  <div class="container">
+    <div class="grade-card">
+      <div class="grade-circle">B-</div>
+      <div class="grade-text">
+        <h3>Solid Foundation, Significant Gaps</h3>
+        <p>Your site has strong bones: a clean URL structure, 133 published blog posts, 35 staff profiles, and 68+ service pages built on WordPress with Yoast SEO. But several high-impact issues are holding back your organic rankings. The good news? Most fixes are straightforward and several can be done in under an hour.</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num">68</div>
+        <div class="stat-label">Service Pages</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">133</div>
+        <div class="stat-label">Blog Posts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">35</div>
+        <div class="stat-label">Staff Profiles</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">23</div>
+        <div class="stat-label">Blog Categories</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP 5 PRIORITIES -->
+<div class="container">
+  <div class="callout">
+    <h3>The 5 things that matter most right now</h3>
+    <p>If you only act on five items from this report, make it these:</p>
+    <ul class="highlight-list">
+      <li>Meta descriptions are missing or invisible across your key pages</li>
+      <li>No structured data (schema markup) detected for Google rich results</li>
+      <li>Core practice area pages are too thin to compete for target keywords</li>
+      <li>Blog posts have no author attribution, which is critical for legal content credibility</li>
+      <li>Your robots.txt is throttling how fast Google can crawl your site</li>
+    </ul>
+  </div>
+</div>
+
+<!-- TECHNICAL SEO -->
+<section>
+  <div class="container">
+    <div class="section-num">01</div>
+    <h2>Technical SEO</h2>
+    <p class="section-intro">Can Google find, crawl, and index your site correctly? These are the plumbing issues that affect everything else.</p>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Robots.txt is slowing down Google's crawler</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>Your robots.txt file includes <code>Crawl-delay: 10</code>, which tells search engine bots to wait 10 seconds between each page request. For a site with 200+ pages, this dramatically slows how quickly Google discovers new and updated content.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Remove the <code>Crawl-delay: 10</code> line from your robots.txt file. If server load is a concern, manage crawl rate through Google Search Console instead, which gives you much finer control.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>No criminal defense hub page exists</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>Criminal defense is one of your three core practice areas, but there is no parent hub page for it. Visiting <code>/criminal-defense/</code> returns a 404 error. Individual sub-pages exist (assault, DV, etc.) but they're orphaned without a hub page to tie them together and capture high-volume search terms like "criminal defense lawyer Arizona."</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Create a comprehensive criminal defense hub page at <code>/practice-areas/criminal-defense/</code> with 1,500+ words covering your criminal defense services, linking to all sub-practice pages, and targeting "criminal defense attorney Arizona" keywords.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Duplicate practice areas URL</h3>
+        <span class="badge badge-medium">Medium Impact</span>
+      </div>
+      <p>Two URLs serve essentially the same purpose: <code>/practice-areas/</code> and <code>/the-valley-law-group-family-law-firm-practice-areas/</code>. The second URL is long, keyword-stuffed, and splits authority between the two pages.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Set up a 301 redirect from the long URL to <code>/practice-areas/</code> and remove it from the XML sitemap.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>NitroPack may be hiding content from Google</h3>
+        <span class="badge badge-medium">Medium Impact</span>
+      </div>
+      <p>Your site uses NitroPack for performance optimization, which aggressively defers JavaScript loading. While this helps page speed scores, it can sometimes prevent Google from seeing your full page content during crawling.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Use Google Search Console's URL Inspection tool on 5 to 10 key pages. Click "View Tested Page" and compare the rendered HTML to what you see in a browser. If content is missing, adjust NitroPack's bot rendering settings.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>XML sitemap is well-structured</h3>
+        <span class="badge badge-good">Good</span>
+      </div>
+      <p>Your Yoast-generated sitemap index is well-organized with 10 sub-sitemaps covering pages, posts, team profiles, case victories, videos, and categories. One minor issue: <code>/html-markup/</code> (a test page) is included and should be removed or noindexed.</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>HTTPS and security</h3>
+        <span class="badge badge-good">Good</span>
+      </div>
+      <p>Your site loads over HTTPS with no mixed content warnings detected. SSL certificate is valid.</p>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Spanish language support detected</h3>
+        <span class="badge badge-good">Good</span>
+      </div>
+      <p>Your site uses the Weglot translation plugin for English/Spanish support, which is excellent for the Arizona market. Verify that <code>hreflang</code> tags are properly implemented so Google serves the right language version to each user.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ON-PAGE SEO -->
+<section>
+  <div class="container">
+    <div class="section-num">02</div>
+    <h2>On-Page SEO</h2>
+    <p class="section-intro">Is your content optimized to rank for the terms potential clients are searching? These findings affect how Google understands and ranks individual pages.</p>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Meta descriptions are missing across the site</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>We checked your homepage, family law page, practice areas hub, about page, contact page, and multiple blog posts. None returned a visible meta description. Meta descriptions are the two-line summary Google shows beneath your page title in search results. Without them, Google auto-generates a snippet, which is often awkward and unconvincing.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Write unique, compelling meta descriptions (150 to 160 characters) for every page, starting with your highest-traffic pages. Each should include the primary keyword and a reason to click. Yoast SEO has a field for this on every page/post editor.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Practice area hub pages are too thin</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>Your family law hub page has an estimated 300 to 500 words of content. For a competitive, high-value keyword like "family lawyer Phoenix," top-ranking pages typically have 1,500 to 3,000 words of substantive content. Thin pages signal to Google that your page is not the most helpful result for the query.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Expand each practice area hub (Family Law, Criminal Defense, Personal Injury) to 1,500 to 2,500 words. Cover: what the practice area entails, Arizona-specific laws, common client questions, your process, why choose VLG, and links to every sub-page. This is likely the single highest-ROI content investment you can make.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Homepage H1 duplicates the title tag</h3>
+        <span class="badge badge-low">Low Impact</span>
+      </div>
+      <p>Both your title tag and H1 heading are identical: "Top Rated Law Firm in Arizona | Family, Criminal Defense, Personal Injury." This is a missed opportunity. Your title tag should be keyword-optimized for search, while your H1 should speak directly to the visitor in a more natural, compelling way.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Keep the title tag as-is for search engines. Change the H1 to something more conversational, such as "Arizona Families Trust The Valley Law Group" or "Protecting Arizona Families, Freedom &amp; Futures."
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Heading hierarchy needs auditing</h3>
+        <span class="badge badge-medium">Medium Impact</span>
+      </div>
+      <p>Several pages appear to have unclear or missing H1 tags, and the H2/H3 hierarchy could not be confirmed on practice area pages. A clean heading structure helps Google understand your page's content hierarchy and improves accessibility.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Audit every service page in Elementor. Ensure each has exactly one H1 containing the primary keyword, followed by H2 subheadings for major sections, and H3s for subsections. Never skip levels (e.g., H1 directly to H3).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- E-E-A-T & CONTENT -->
+<section>
+  <div class="container">
+    <div class="section-num">03</div>
+    <h2>Content &amp; Credibility (E-E-A-T)</h2>
+    <p class="section-intro">Google holds legal websites to a higher standard because bad legal advice can harm people. These "Experience, Expertise, Authoritativeness, Trustworthiness" signals directly affect your rankings.</p>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Blog posts lack author attribution</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>Your 133 blog posts do not display visible author names, credentials, or publication dates. For legal content, Google specifically looks for who wrote the content and whether they're qualified. Anonymous legal content is a significant ranking handicap.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Add author bylines to every blog post, linked to the corresponding attorney's staff profile page. Include a brief author bio box at the bottom of each post with the attorney's credentials. Also display publish and last-updated dates. If posts were written by the marketing team, add a "Reviewed by [Attorney Name], Esq." badge.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Attorney profiles are light on credentials</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>You have 35 staff profile pages (excellent!), but the profiles we reviewed appeared light on verifiable credentials. Your founding attorney's page shows his title but not his bar number, law school, admission year, awards, professional associations, or speaking history.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Enhance each attorney profile with: Arizona Bar number, law school and graduation year, years of practice, professional associations (State Bar sections, AAML, etc.), awards and recognitions, notable case types handled, and community involvement. These are the signals Google and potential clients look for.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Case victories section is underutilized</h3>
+        <span class="badge badge-medium">Medium Impact</span>
+      </div>
+      <p>Your case victories section has only 4 entries, and they appear to be test/placeholder content ("case-victory-test," "case-victory-2," "case-victory-3"). Real case results are one of the strongest trust signals a law firm can publish.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Populate with 20 to 30 anonymized case results organized by practice area. For each: describe the situation, the challenge, and the outcome. These pages build trust with potential clients AND send strong E-E-A-T signals to Google.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>Blog volume and categories are strong</h3>
+        <span class="badge badge-good">Good</span>
+      </div>
+      <p>133 published posts across 23 well-organized categories is a solid content library. Categories cover all practice areas: family law, criminal defense, personal injury, juvenile law, marital agreements, and more. Recent publish dates show the blog is actively maintained.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRUCTURED DATA -->
+<section>
+  <div class="container">
+    <div class="section-num">04</div>
+    <h2>Structured Data (Schema Markup)</h2>
+    <p class="section-intro">Schema markup helps Google understand your content and can unlock rich results like star ratings, FAQ dropdowns, and enhanced business listings in search results.</p>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>No structured data detected</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>We could not detect any JSON-LD structured data on your site. (Note: your NitroPack setup may inject schema via JavaScript that our tools couldn't see. This should be verified with Google's Rich Results Test, which renders JavaScript.)</p>
+      <p>If schema is truly missing, you're leaving significant search visibility on the table. Law firm sites benefit enormously from structured data because it enables rich snippets, knowledge panels, and enhanced local results.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Implement the following schema types via Yoast or a dedicated schema plugin:<br><br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">LocalBusiness / LegalService</strong> — firm name, addresses, phone, hours, logo (sitewide)<br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">Attorney (Person)</strong> — on each of the 35 staff profile pages<br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">FAQPage</strong> — on your FAQ page and any practice area pages with Q&amp;A sections<br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">Article / BlogPosting</strong> — on all 133 blog posts (author, date, publisher)<br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">BreadcrumbList</strong> — across the practice area hierarchy<br>
+        <strong style="text-transform: none; letter-spacing: 0; font-size: 13px;">AggregateRating</strong> — on the reviews page (if compliant with Google guidelines)
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL SEO -->
+<section>
+  <div class="container">
+    <div class="section-num">05</div>
+    <h2>Local SEO</h2>
+    <p class="section-intro">As a multi-location Arizona law firm, local search visibility is critical. These findings affect your presence in Google's local pack (the map results).</p>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>No location-specific landing pages</h3>
+        <span class="badge badge-high">High Impact</span>
+      </div>
+      <p>Your firm serves multiple locations (Gilbert, Scottsdale, Peoria are mentioned in blog posts), but there are no dedicated city/location pages. When someone searches "family lawyer Gilbert AZ," Google looks for a page specifically about your Gilbert office and the services available there.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Create a unique location page for each office (e.g., <code>/locations/gilbert/</code>, <code>/locations/scottsdale/</code>, <code>/locations/peoria/</code>). Each page should include: the office address, embedded Google Map, driving directions, photos of the office, which attorneys work there, which practice areas are served, and local community involvement. Each page must have unique content, not just a template with the city name swapped.
+      </div>
+    </div>
+
+    <div class="finding">
+      <div class="finding-header">
+        <h3>NAP consistency could not be verified</h3>
+        <span class="badge badge-medium">Medium Impact</span>
+      </div>
+      <p>Your contact page did not surface specific office addresses or phone numbers in our technical crawl (likely rendered via JavaScript). NAP (Name, Address, Phone) consistency across your website, Google Business Profile, and directory listings is one of the strongest local ranking signals.</p>
+      <div class="fix-box">
+        <strong>Recommendation</strong>
+        Ensure your firm name, each office address, and phone number appear as plain HTML text (not images or JavaScript-only) in the footer of every page. Then audit your Google Business Profile listings and top legal directories (Avvo, Justia, FindLaw, Yelp) for exact consistency.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTION PLAN -->
+<section>
+  <div class="container">
+    <div class="section-num">06</div>
+    <h2>Prioritized Action Plan</h2>
+    <p class="section-intro">Recommendations organized by urgency. Start with Critical Fixes, then work through High-Impact Improvements. Quick Wins can be done anytime for easy gains.</p>
+
+    <div class="table-group">
+      <div class="table-group-header"><span class="dot dot-red"></span> Critical Fixes</div>
+      <table class="priority-table">
+        <thead><tr><th>#</th><th>Action</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="row-num">1</td><td>Remove <code>Crawl-delay: 10</code> from robots.txt</td><td class="effort-tag">5 minutes</td></tr>
+          <tr><td class="row-num">2</td><td>Create criminal defense hub page at <code>/practice-areas/criminal-defense/</code></td><td class="effort-tag">4 to 6 hours</td></tr>
+          <tr><td class="row-num">3</td><td>301 redirect duplicate practice areas URL</td><td class="effort-tag">5 minutes</td></tr>
+          <tr><td class="row-num">4</td><td>Implement LocalBusiness + Attorney schema markup</td><td class="effort-tag">2 to 4 hours</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-group">
+      <div class="table-group-header"><span class="dot dot-gold"></span> High-Impact Improvements</div>
+      <table class="priority-table">
+        <thead><tr><th>#</th><th>Action</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="row-num">5</td><td>Write unique meta descriptions for all 68 service pages</td><td class="effort-tag">4 to 6 hours</td></tr>
+          <tr><td class="row-num">6</td><td>Expand practice area hub pages to 1,500 to 2,500 words each</td><td class="effort-tag">2 to 3 days</td></tr>
+          <tr><td class="row-num">7</td><td>Add author bylines and dates to all 133 blog posts</td><td class="effort-tag">2 to 4 hours</td></tr>
+          <tr><td class="row-num">8</td><td>Enhance all attorney profiles with full credentials</td><td class="effort-tag">1 day</td></tr>
+          <tr><td class="row-num">9</td><td>Create location pages for Gilbert, Scottsdale, Peoria</td><td class="effort-tag">1 day</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-group">
+      <div class="table-group-header"><span class="dot dot-green"></span> Quick Wins</div>
+      <table class="priority-table">
+        <thead><tr><th>#</th><th>Action</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="row-num">10</td><td>Remove <code>/html-markup/</code> test page from sitemap</td><td class="effort-tag">5 minutes</td></tr>
+          <tr><td class="row-num">11</td><td>Add FAQPage schema to FAQ page</td><td class="effort-tag">30 minutes</td></tr>
+          <tr><td class="row-num">12</td><td>Add BreadcrumbList schema across practice area pages</td><td class="effort-tag">1 hour</td></tr>
+          <tr><td class="row-num">13</td><td>Verify NitroPack rendering in Search Console URL Inspection</td><td class="effort-tag">30 minutes</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-group">
+      <div class="table-group-header"><span class="dot dot-blue"></span> Long-Term Recommendations</div>
+      <table class="priority-table">
+        <thead><tr><th>#</th><th>Action</th><th>Effort</th></tr></thead>
+        <tbody>
+          <tr><td class="row-num">14</td><td>Populate case victories with 20 to 30 real anonymized results</td><td class="effort-tag">Ongoing</td></tr>
+          <tr><td class="row-num">15</td><td>Add internal links from blog posts to related practice area pages</td><td class="effort-tag">Ongoing</td></tr>
+          <tr><td class="row-num">16</td><td>Create comparison content (e.g., "Divorce vs Legal Separation in AZ")</td><td class="effort-tag">Ongoing</td></tr>
+          <tr><td class="row-num">17</td><td>Build "Arizona [Practice Area] Guide" pillar content</td><td class="effort-tag">Ongoing</td></tr>
+          <tr><td class="row-num">18</td><td>Verify hreflang implementation for English/Spanish versions</td><td class="effort-tag">1 hour</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-brand">Live AZ Co</div>
+    <div class="footer-contact">
+      Josh Hogan · <a href="tel:4803692880">(480) 369-2880</a><br>
+      <a href="mailto:josh@liveazco.com">josh@liveazco.com</a>
+    </div>
+    <div class="footer-note">This audit was conducted on March 27, 2026 using publicly available data.</div>
+  </div>
+</footer>
+
+</body>
+</html>
